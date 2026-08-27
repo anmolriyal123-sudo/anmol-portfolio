@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Anmol Riyal — B.Tech CSE student portfolio">
+<title>Anmol Riyal | CSE Student</title>
+<style>
+:root{
+  --bg:#17110e;
+  --panel:#211714;
+  --panel2:#2a1c17;
+  --text:#fff6ec;
+  --muted:#b9aaa0;
+  --cyan:#ff8a3d;
+  --violet:#e85d75;
+  --lime:#f4c95d;
+  --line:#49322a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.6;overflow-x:hidden;
+}
+body:after{
+  content:"";position:fixed;width:520px;height:520px;border-radius:50%;
+  top:-260px;right:-160px;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,138,61,.12),transparent 68%);
+  filter:blur(12px);z-index:-1;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 70%);
+}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1150px,90%);margin:auto}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:50;background:rgba(7,9,13,.86);
+  backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.06)
+}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;font-size:1.05rem;letter-spacing:1px}
+.brand b{color:var(--cyan)}
+.links{display:flex;gap:22px;font-size:.86rem;color:var(--muted)}
+.links a:hover{color:var(--cyan)}
+
+/* HERO */
+.hero{min-height:88vh;display:flex;align-items:center;padding:70px 0}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center}
+.status{font-family:monospace;color:var(--cyan);font-size:.9rem;letter-spacing:1px}
+.status:before{content:"● ";font-size:.7rem}
+.hero h1{font-size:clamp(3.2rem,8vw,7rem);line-height:.9;letter-spacing:-4px;margin:18px 0}
+.hero h1 span{color:var(--lime);text-shadow:0 0 30px rgba(244,201,93,.08)}
+.hero p{max-width:650px;color:var(--muted);font-size:1.05rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:12px 18px;border:1px solid var(--line);font-size:.9rem;font-weight:bold;transition:.25s}
+.btn:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.primary{background:var(--cyan);color:#061014;border-color:var(--cyan)}
+.primary:hover{box-shadow:0 0 30px rgba(98,230,255,.2)}
+
+.code-window{
+  background:#1c1310;border:1px solid var(--line);box-shadow:18px 18px 0 #2a1a15;
+}
+.window-top{height:42px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 15px;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%;background:#ff7272}
+.dot:nth-child(2){background:#ffd66b}.dot:nth-child(3){background:#79e59a}
+.code{padding:28px;font-family:Consolas,monospace;font-size:.9rem;color:#b7c3d4;min-height:320px}
+.cyan{color:var(--cyan)}.purple{color:var(--violet)}.green{color:var(--lime)}
+.indent{padding-left:24px}
+
+/* COMMON */
+section{padding:95px 0;position:relative}
+.label{font-family:monospace;color:var(--cyan);font-size:.82rem;letter-spacing:2px}
+.title{font-size:clamp(2rem,5vw,4rem);letter-spacing:-2px;margin:8px 0 35px}
+.muted{color:var(--muted)}
+.line{height:1px;background:var(--line);margin:35px 0}
+
+/* ABOUT */
+.about-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:60px}
+.big-number{font-size:7rem;font-weight:900;color:#33221c;line-height:1}
+.about-text{font-size:1.18rem;color:#c8d0dc;max-width:750px}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pill{border:1px solid var(--line);padding:8px 13px;color:var(--muted);font-size:.85rem}
+
+/* SKILLS */
+.skill-row{display:grid;grid-template-columns:180px 1fr;gap:30px;padding:25px 0;border-bottom:1px solid var(--line)}
+.skill-row h3{font-size:1rem;color:var(--cyan)}
+.skill-list{display:flex;flex-wrap:wrap;gap:10px}
+.skill-list span{background:var(--panel);padding:8px 14px;border:1px solid var(--line);font-size:.88rem;transition:.2s}
+.skill-list span:hover{border-color:var(--violet);color:#fff}
+
+/* PROJECTS */
+.project-list{display:grid;gap:18px}
+.project{
+  display:grid;grid-template-columns:100px 1fr auto;gap:30px;align-items:start;
+  padding:30px;background:var(--panel);border:1px solid var(--line);transition:.25s;
+}
+.project:hover{transform:translateX(7px);border-color:var(--cyan)}
+.project-id{font-family:monospace;color:var(--cyan)}
+.project h3{font-size:1.35rem;margin-bottom:7px}
+.project p{color:var(--muted);max-width:700px}
+.project-stack{font-family:monospace;font-size:.78rem;color:#8995a8;white-space:nowrap}
+
+/* NOW */
+.now-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+.now{background:var(--bg);padding:28px;min-height:170px}
+.now:hover{background:var(--panel)}
+.now small{color:var(--cyan);font-family:monospace}
+.now h3{margin:8px 0;font-size:1.05rem}
+.now p{color:var(--muted);font-size:.9rem}
+
+/* EDUCATION */
+.edu{border-left:2px solid var(--cyan);padding:10px 0 10px 28px}
+.edu h3{font-size:1.3rem}.edu strong{color:var(--cyan)}
+.edu p{color:var(--muted);margin-top:8px}
+
+/* CONTACT */
+.contact-box{
+  padding:60px;border:1px solid var(--line);background:linear-gradient(135deg,#2b1812,#17100d);
+  text-align:center;position:relative;overflow:hidden;
+}
+.contact-box:after{
+  content:"CONNECT";position:absolute;font-size:10rem;font-weight:900;color:#342019;
+  bottom:-55px;left:50%;transform:translateX(-50%);z-index:0;white-space:nowrap;
+}
+.contact-box>*{position:relative;z-index:1}
+.contact-box h2{font-size:clamp(2.5rem,6vw,5rem);letter-spacing:-3px}
+.contact-box p{color:var(--muted);margin:12px auto 25px}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+footer{text-align:center;color:#697384;padding:28px;border-top:1px solid var(--line);font-size:.85rem}
+
+@media(max-width:800px){
+  .links{display:none}
+  .hero-grid,.about-layout{grid-template-columns:1fr}
+  .hero{padding:60px 0}
+  .code-window{max-width:560px}
+  .project{grid-template-columns:1fr;gap:10px}
+  .project-stack{white-space:normal}
+  .now-grid{grid-template-columns:1fr}
+  .skill-row{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:500px){
+  .hero h1{letter-spacing:-2px}
+  .contact-box{padding:45px 18px}
+  .title{letter-spacing:-1px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav">
+    <a class="brand" href="#home">AR<b>_</b>PORTFOLIO</a>
+    <div class="links">
+      <a href="#about">01 About</a>
+      <a href="#skills">02 Skills</a>
+      <a href="#projects">03 Projects</a>
+      <a href="#learning">04 Learning</a>
+      <a href="#contact">05 Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status">AVAILABLE TO LEARN & BUILD</div>
+      <h1>ANMOL<br><span>RIYAL.</span></h1>
+      <p>
+        B.Tech Computer Science & Engineering student at Lovely Professional University.
+        I enjoy solving problems, building practical projects and exploring the space
+        between software, computer vision and intelligent systems.
+      </p>
+      <div class="actions">
+        <a href="#projects" class="btn primary">EXPLORE PROJECTS ↓</a>
+        <a href="#contact" class="btn">LET'S CONNECT ↗</a>
+      </div>
+    </div>
+
+    <div class="code-window">
+      <div class="window-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="code">
+        <div><span class="purple">class</span> <span class="cyan">AnmolRiyal</span> {</div>
+        <div class="indent"><span class="purple">public</span>:</div>
+        <div class="indent indent">role = <span class="green">"CSE Student"</span>;</div>
+        <div class="indent indent">semester = <span class="cyan">3</span>;</div>
+        <br>
+        <div class="indent indent"><span class="purple">vector&lt;string&gt;</span> skills = {</div>
+        <div class="indent indent indent"><span class="green">"C"</span>, <span class="green">"C++"</span>, <span class="green">"Python"</span>,</div>
+        <div class="indent indent indent"><span class="green">"OpenCV"</span>, <span class="green">"Arduino"</span></div>
+        <div class="indent indent">};</div>
+        <br>
+        <div class="indent indent"><span class="purple">string</span> next = <span class="green">"Keep Building"</span>;</div>
+        <div>};<span class="cyan">_</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-layout">
+      <div>
+        <div class="label">// 01 — ABOUT</div>
+        <div class="big-number">01</div>
+      </div>
+      <div>
+        <h2 class="title">Not just learning code.<br>Learning how to build.</h2>
+        <p class="about-text">
+          I'm a Computer Science and Engineering student currently in my 3rd semester.
+          My approach is simple: understand the fundamentals, practice consistently,
+          and turn what I learn into projects.
+        </p>
+        <div class="quick">
+          <span class="pill">B.Tech CSE</span>
+          <span class="pill">LPU</span>
+          <span class="pill">Problem Solving</span>
+          <span class="pill">Computer Vision</span>
+          <span class="pill">IoT Exploration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="label">// 02 — TOOLKIT</div>
+    <h2 class="title">My current stack.</h2>
+
+    <div class="skill-row">
+      <h3>LANGUAGES</h3>
+      <div class="skill-list"><span>C</span><span>C++</span><span>Python</span></div>
+    </div>
+    <div class="skill-row">
+      <h3>CORE</h3>
+      <div class="skill-list"><span>DSA</span><span>OOP</span><span>DBMS</span><span>Problem Solving</span></div>
+    </div>
+    <div class="skill-row">
+      <h3>TECH</h3>
+      <div class="skill-list"><span>OpenCV</span><span>Arduino</span><span>Computer Vision</span><span>VS Code</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="label">// 03 — PROJECT_LOG</div>
+    <h2 class="title">Built to learn.</h2>
+
+    <div class="project-list">
+      <article class="project">
+        <div class="project-id">P_001</div>
+        <div>
+          <h3>Smart Traffic Management System 🚦</h3>
+          <p>
+            A traffic management project that uses camera-based vehicle detection
+            to observe traffic conditions and adjust signal timing according to
+            the number of vehicles and traffic density.
+          </p>
+        </div>
+        <div class="project-stack">VISION / IOT / ARDUINO</div>
+      </article>
+
+      <article class="project">
+        <div class="project-id">P_002</div>
+        <div>
+          <h3>Face Detection Attendance System 👤</h3>
+          <p>
+            A computer vision attendance project designed to detect faces and
+            automate attendance recording. The project is currently a working
+            prototype and deployment is still in progress.
+          </p>
+        </div>
+        <div class="project-stack">PYTHON / OPENCV</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="learning">
+  <div class="wrap">
+    <div class="label">// 04 — NOW_LOADING</div>
+    <h2 class="title">What I'm working on now.</h2>
+
+    <div class="now-grid">
+      <div class="now"><small>01 / ACTIVE</small><h3>DSA with C++</h3><p>Building strong problem-solving and data structure fundamentals.</p></div>
+      <div class="now"><small>02 / LEARNING</small><h3>Python Libraries</h3><p>Exploring practical tools and libraries for future projects.</p></div>
+      <div class="now"><small>03 / EXPLORING</small><h3>Web Development</h3><p>Learning web basics for projects, hackathons and development.</p></div>
+      <div class="now"><small>04 / EXPLORING</small><h3>Artificial Intelligence</h3><p>Interested in AI and computer vision applications.</p></div>
+      <div class="now"><small>05 / EXPLORING</small><h3>Cybersecurity</h3><p>Exploring cybersecurity as a future technology domain.</p></div>
+      <div class="now"><small>06 / MINDSET</small><h3>Build. Break. Learn.</h3><p>Improving through practice, projects and consistent experimentation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="label">// EDUCATION</div>
+    <h2 class="title">Academic base.</h2>
+    <div class="edu">
+      <h3>Bachelor of Technology — Computer Science & Engineering</h3>
+      <strong>Lovely Professional University</strong>
+      <p>Currently in 3rd Semester • Building foundations in programming, DSA and practical software projects.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div class="label">// 05 — CONTACT</div>
+      <h2>LET'S BUILD<br>SOMETHING.</h2>
+      <p>Open to connecting, collaborating on projects and learning from other developers.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:anmolriyal123@gmail.com">EMAIL ME ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/anmol-riyal-168b53397/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+        <a class="btn" href="https://github.com/anmolriyal123-sudo" target="_blank" rel="noopener">GITHUB ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 ANMOL RIYAL — DESIGNED & BUILT AS A PERSONAL PORTFOLIO</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',e=>{
+    const target=document.querySelector(link.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
